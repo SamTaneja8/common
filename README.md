@@ -1,23 +1,26 @@
-# common_utils
+# common
 
-Shared utilities intended to be reused by sibling repos such as:
+Shared code and shared operations for the deal pipeline's repos (amazonnew,
+dealnews1, dealmoon1, affiliate, autopub, reviewgate, aistage):
 
-- `/Users/samtaneja/Codex/datastage`
-- `/Users/samtaneja/Codex/dealnews`
+- **`common_utils/`**, the shared Python library: run metering and
+  telemetry, logging context, proxy configs and the Playwright stealth
+  runner, Playwright failure capture, Discord embeds, `.env` checks, proxy
+  and API balance checks, OpenAI embeddings, and the one write path into
+  Dealvant's Postgres (`common_utils.dealvant`).
+- **`orchestration/`**: `run_pipeline.py` and `pipeline.yaml`, the hourly
+  VPS1 cron entry that runs every scheduled job in every repo, one after
+  another.
+- **The shared scraper base image** (`Dockerfile.scraper-base`), published
+  to `ghcr.io/samtaneja8/scraper-base`.
+- **Observability** (`observability/`): Grafana Alloy config, Grafana
+  dashboards and alerts, and the telemetry tables' SQL.
+- **Shared credentials:** `common/.env` holds the proxy and AI-provider keys
+  that the other repos load before their own `.env`; `common/.env.host`
+  holds the host-side settings for the orchestrator.
 
-This repo is the planned shared home for:
-
-- proxy credential and provider config helpers
-- logging helpers
-- other small reusable workflow utilities
-
-## Current scope
-
-For now, this repo provides:
-
-- a shared `.env.example` for `EVOMI_*` and `FLOPPYDATA_*`
-- a small Python loader that turns those env vars into structured proxy configs
-- provider builders for Evomi, Bright Data, Decodo, FloppyData, and direct/no-proxy
+**Every module, the orchestrator's step fields, and the run-time env vars:
+[docs/MODULES.md](docs/MODULES.md).** Scripts: [SCRIPTS.md](SCRIPTS.md).
 
 ## Dealvant publishing
 
@@ -128,11 +131,11 @@ To preview cleanup without deleting anything:
 
 ## Notes
 
-- Put real proxy credentials in `common_utils/.env` on the machine that runs the jobs.
+- Put real proxy credentials in `common/.env` (the repo root, not `common_utils/`) on the machine that runs the jobs.
 - `PROXY` should remain in each application repo's own `.env`
 - `LOG_SAVE_DAYS` can live in an app repo `.env`; if missing there, wrappers use `common/.env`
 - provider credentials like `EVOMI_*` and `FLOPPYDATA_*` are intended to live here
-- set `SHARED_PROXY_ENV_FILE` if the shared proxy env file lives somewhere other than `common_utils/.env`
+- set `SHARED_PROXY_ENV_FILE` to read an extra proxy env file first; `common/.env` is still read after it for anything it didn't set
 
 ## VPS Observability and Cron
 
