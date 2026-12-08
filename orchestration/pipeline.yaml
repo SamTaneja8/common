@@ -195,9 +195,16 @@ sequence:
     on_failure: continue
 
   # Affiliate-network analysis of Dealmoon and Dealnews deals (dealmoon1's
-  # affiliate_analysis/), for the month / quarter that just closed. Snapshots
+  # affiliate_analysis/), for the week / month / quarter that just closed. Snapshots
   # go to reviewgate's affiliate_analysis_snapshots (dealstage_db) for its
   # /affiliate-analysis page. Reads only; a failure leaves last period's page.
+  - name: affiliate-analysis-week
+    script: dealmoon1/jobs/run_affiliate_analysis.sh
+    args: ["--period", "week"]
+    schedule: "0 7 * * 1"
+    timeout_minutes: 30
+    on_failure: continue
+
   - name: affiliate-analysis-month
     script: dealmoon1/jobs/run_affiliate_analysis.sh
     args: ["--period", "month"]
