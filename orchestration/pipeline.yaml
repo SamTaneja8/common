@@ -194,6 +194,24 @@ sequence:
     timeout_minutes: 30
     on_failure: continue
 
+  # Affiliate-network analysis of Dealmoon and Dealnews deals (dealmoon1's
+  # affiliate_analysis/), for the month / quarter that just closed. Snapshots
+  # go to reviewgate's affiliate_analysis_snapshots (dealstage_db) for its
+  # /affiliate-analysis page. Reads only; a failure leaves last period's page.
+  - name: affiliate-analysis-month
+    script: dealmoon1/jobs/run_affiliate_analysis.sh
+    args: ["--period", "month"]
+    schedule: "0 7 1 * *"
+    timeout_minutes: 30
+    on_failure: continue
+
+  - name: affiliate-analysis-quarter
+    script: dealmoon1/jobs/run_affiliate_analysis.sh
+    args: ["--period", "quarter"]
+    schedule: "0 7 1 1,4,7,10 *"
+    timeout_minutes: 30
+    on_failure: continue
+
   # Backups. Each repo declares WHAT it backs up in its own .env
   # (BACKUP_* / REPO_MYSQL_BACKUP_TABLE_SPECS); setup_mysql's engine does the
   # dump and Backblaze upload; the schedule for each repo is set here, per
