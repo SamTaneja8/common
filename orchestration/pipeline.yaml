@@ -179,6 +179,13 @@ sequence:
     timeout_minutes: 30
     on_failure: continue
 
+  - name: affiliate-impact  # then "50 */4 * * *"
+    script: affiliate/jobs/run_affiliate.sh
+    args: ["impact"]
+    schedule: "0 0 31 2 *"
+    timeout_minutes: 30
+    on_failure: continue
+
   # autopub's blogger: upkeep (retire roundups with <2 live offers, backfill
   # embeddings), then one roundup article from live Dealvant offers.
   # --auto-publish publishes only when the quality gate passes; anything else

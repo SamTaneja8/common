@@ -1,5 +1,5 @@
 """The affiliate promotion queue: the affiliate repo fills it (one run per
-network: Awin, Rakuten, CJ), and reviewgate's /affiliate page reviews and
+network: Awin, Rakuten, CJ, Impact), and reviewgate's /affiliate page reviews and
 publishes from it.
 
 One MySQL database, affiliate_db (unified-mysql on VPS1), for every network:
@@ -40,7 +40,7 @@ RUNS = f"{DATABASE}.affiliate_runs"
 AI_MAX_ATTEMPTS = 3
 
 # network -> how editors and alerts name it. The offers' source_name is the key.
-NETWORKS = {"awin": "Awin", "rakuten": "Rakuten", "cj": "CJ"}
+NETWORKS = {"awin": "Awin", "rakuten": "Rakuten", "cj": "CJ", "impact": "Impact"}
 STATUSES = ("NEW", "READY", "SKIPPED", "FAILED", "PUBLISHED", "REJECTED", "ENDED")
 PUBLISHABLE_STATUSES = ("READY", "SKIPPED", "PUBLISHED")
 EDITABLE_FIELDS = (

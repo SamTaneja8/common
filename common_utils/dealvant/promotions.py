@@ -1,7 +1,7 @@
 """Publishing an affiliate network's promotion (a store-wide deal or coupon,
 not a single product) as a Dealvant offer.
 
-The affiliate repo collects promotions from Awin, Rakuten and CJ and drafts
+The affiliate repo collects promotions from Awin, Rakuten, CJ and Impact and drafts
 their copy; an editor approves each one on reviewgate's /affiliate page,
 which publishes it through here (common_utils.dealvant.promotion_queue).
 Both use this module, so a promotion maps to the same offer, merchant and
@@ -32,7 +32,7 @@ DEFAULT_BRAND_COLOR = "#1D8EF5"
 
 @dataclass
 class PromotionDraft:
-    network: str  # "awin" | "rakuten" | "cj"; the offer's source_name
+    network: str  # "awin" | "rakuten" | "cj" | "impact"; the offer's source_name
     promotion_id: str
     merchant_name: str
     merchant_website_url: str
